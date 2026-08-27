@@ -47,39 +47,70 @@ export async function extractExif(file: File): Promise<PhotoExif> {
 
 /**
  * 压缩图片到最长边 maxDim、JPEG 质量 quality，返回 Blob。
- * 解码失败（如 HEIC 等浏览器不支持的格式）时回退为原始文件。
+ * iPhone HEIC：先尝试浏览器原生解码；失败再用 heic-to 转成 JPEG 再压缩。
  */
 export async function compressImage(
   file: File,
   maxDim = 1600,
   quality = 0.82,
 ): Promise<Blob> {
-  try {
-    const bitmap = await createImageBitmap(file, {
-      imageOrientation: "from-image",
-    });
-    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-    const w = Math.max(1, Math.round(bitmap.width * scale));
-    const h = Math.max(1, Math.round(bitmap.height * scale));
+  const bitmap = await decodeImage(file);
+  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+  const w = Math.max(1, Math.round(bitmap.width * scale));
+  const h = Math.max(1, Math.round(bitmap.height * scale));
 
-    const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("canvas 不可用");
-
-    ctx.drawImage(bitmap, 0, 0, w, h);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
     bitmap.close();
+    throw new Error("canvas 不可用");
+  }
 
-    return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error("图片编码失败"))),
-        "image/jpeg",
-        quality,
-      );
-    });
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  bitmap.close();
+
+  return await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(new Error("图片编码失败"))),
+      "image/jpeg",
+      quality,
+    );
+  });
+}
+
+function isHeicLike(file: File): boolean {
+  const type = file.type.toLowerCase();
+  const name = file.name.toLowerCase();
+  return (
+    type === "image/heic" ||
+    type === "image/heif" ||
+    name.endsWith(".heic") ||
+    name.endsWith(".heif")
+  );
+}
+
+async function decodeImage(file: File): Promise<ImageBitmap> {
+  try {
+    return await createImageBitmap(file, { imageOrientation: "from-image" });
   } catch {
-    return file;
+    const { heicTo, isHeic } = await import("heic-to/next");
+    const looksHeic = isHeicLike(file) || (await isHeic(file));
+    if (!looksHeic) {
+      throw new Error("无法读取这张图片，请换一张再试");
+    }
+    try {
+      return await heicTo({
+        blob: file,
+        type: "bitmap",
+        options: { imageOrientation: "from-image" },
+      });
+    } catch {
+      throw new Error(
+        "HEIC 转换失败。请在 iPhone 上用「兼容性最佳」导出，或先转成 JPEG 再上传",
+      );
+    }
   }
 }
 

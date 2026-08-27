@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { authErrorMessage, isSupabaseConfigured } from "@/lib/auth-errors";
 
 type Mode = "login" | "signup";
 
@@ -20,20 +21,48 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
     setLoading(true);
     setError(null);
 
+    if (!isSupabaseConfigured()) {
+      setError(
+        "还没配置 Supabase。请把 .env.local 里的 NEXT_PUBLIC_SUPABASE_URL 和 NEXT_PUBLIC_SUPABASE_ANON_KEY 换成控制台里的真实值，然后重启 npm run dev。",
+      );
+      setLoading(false);
+      return;
+    }
+
     const supabase = createClient();
 
     if (mode === "signup") {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { display_name: displayName } },
+        options: {
+          data: { display_name: displayName },
+          emailRedirectTo: `${window.location.origin}/login`,
+        },
       });
       if (error) {
-        setError(error.message);
+        setError(authErrorMessage(error.message));
         setLoading(false);
         return;
       }
-      router.push("/login?message=" + encodeURIComponent("注册成功，请查收邮箱完成验证后登录"));
+      // 邮箱已注册时，部分项目会返回空 identities 而不是报错
+      if (data.user?.identities && data.user.identities.length === 0) {
+        setError("这个邮箱已经注册过，请直接登录。");
+        setLoading(false);
+        return;
+      }
+      // 关闭了 Confirm email 时会直接有 session，可立刻进入相册
+      if (data.session) {
+        router.push(next);
+        router.refresh();
+        return;
+      }
+      router.push(
+        "/login?message=" +
+          encodeURIComponent(
+            "账号已创建。若收不到验证邮件，到 Supabase → Authentication → Providers → Email 关闭 Confirm email 后再登录。",
+          ),
+      );
       return;
     }
 
@@ -42,7 +71,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
       password,
     });
     if (error) {
-      setError(error.message);
+      setError(authErrorMessage(error.message));
       setLoading(false);
       return;
     }

@@ -7,9 +7,11 @@ import { generateJournalAction } from "@/app/gallery/actions";
 export function GenerateJournalButton({
   tripId,
   compact = false,
+  label: labelProp,
 }: {
   tripId?: string;
   compact?: boolean;
+  label?: string;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,9 +36,11 @@ export function GenerateJournalButton({
 
   const label = loading
     ? "正在生成…"
-    : tripId
-      ? "生成游记"
-      : "✨ 生成全部游记";
+    : labelProp
+      ? labelProp
+      : tripId
+        ? "生成游记"
+        : "✨ 生成全部游记";
 
   const className = compact
     ? "flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"

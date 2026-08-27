@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { EntryStudio } from "@/components/entries/entry-studio";
 
 export default async function EntryPage({
   params,
@@ -14,45 +15,32 @@ export default async function EntryPage({
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: entry } = await supabase
+  const { data: entry, error } = await supabase
     .from("entries")
-    .select("id, title, content, entry_date, created_at")
+    .select("id, trip_id, title, content, entry_date, created_at, status, share_token")
     .eq("id", id)
     .eq("user_id", user.id)
-    .single();
+    .maybeSingle();
 
-  if (!entry) notFound();
-
-  const content: string = entry.content ?? "";
-  const paragraphs = content
-    .split(/\n\s*\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  if (error || !entry) notFound();
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
       <Link
         href="/entries"
-        className="mb-4 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+        className="no-print mb-4 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
       >
         ← 我的游记
       </Link>
-      <article>
-        <h1 className="text-3xl font-semibold tracking-tight">{entry.title}</h1>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          {formatDate(entry.entry_date ?? entry.created_at)}
-        </p>
-        <div className="mt-6 flex flex-col gap-4">
-          {paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className="text-base leading-7 text-zinc-800 dark:text-zinc-200"
-            >
-              {p}
-            </p>
-          ))}
-        </div>
-      </article>
+      <EntryStudio
+        entryId={entry.id}
+        tripId={entry.trip_id}
+        initialTitle={entry.title ?? "未命名游记"}
+        initialContent={entry.content ?? ""}
+        initialStatus={entry.status ?? "draft"}
+        initialShareToken={entry.share_token}
+        dateLabel={formatDate(entry.entry_date ?? entry.created_at)}
+      />
     </main>
   );
 }

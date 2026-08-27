@@ -32,3 +32,16 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+@media print {
+  nav,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}

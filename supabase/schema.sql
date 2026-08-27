@@ -56,6 +56,7 @@ create table if not exists public.entries (
   entry_date date,
   style text default '日记体',
   status text default 'draft',
+  share_token uuid unique,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -138,3 +139,46 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- ---------- 公开分享：凭 token 读取一篇已发布游记（匿名不可列举全部）----------
+
+create or replace function public.get_shared_journal(p_token uuid)
+returns table (
+  id uuid,
+  title text,
+  content text,
+  entry_date date
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select e.id, e.title, e.content, e.entry_date
+  from public.entries e
+  where e.share_token = p_token
+    and e.status = 'published'
+  limit 1;
+$$;
+
+create or replace function public.get_shared_journal_photos(p_token uuid)
+returns table (
+  storage_path text,
+  taken_at timestamptz,
+  file_name text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.storage_path, p.taken_at, p.file_name
+  from public.entries e
+  join public.photos p on p.trip_id = e.trip_id
+  where e.share_token = p_token
+    and e.status = 'published'
+  order by p.taken_at asc nulls last;
+$$;
+
+grant execute on function public.get_shared_journal(uuid) to anon, authenticated;
+grant execute on function public.get_shared_journal_photos(uuid) to anon, authenticated;

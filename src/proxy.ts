@@ -1,8 +1,22 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-/** 无需登录即可访问的路径 */
-const PUBLIC_PATHS = ["/login", "/signup"];
+function isPublicPath(pathname: string): boolean {
+  return (
+    pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    pathname === "/signup" ||
+    pathname.startsWith("/signup/") ||
+    pathname === "/offline" ||
+    pathname.startsWith("/offline/") ||
+    pathname === "/icon" ||
+    pathname.startsWith("/icon/") ||
+    pathname === "/apple-icon" ||
+    pathname.startsWith("/apple-icon/") ||
+    pathname === "/s" ||
+    pathname.startsWith("/s/")
+  );
+}
 
 /**
  * Proxy（Next.js 16 中替代旧 middleware 的约定）。
@@ -41,7 +55,7 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const isPublic = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
+  const isPublic = isPublicPath(pathname);
 
   // 未登录访问受保护页面 → 跳转登录，并记录来源用于登录后回跳
   if (!user && !isPublic) {

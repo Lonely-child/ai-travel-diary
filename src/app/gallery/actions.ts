@@ -38,15 +38,25 @@ export async function generateJournalAction(
 
   let firstEntryId: string | undefined;
   let created = 0;
+  let lastError: string | undefined;
   for (const trip of targets.trips) {
-    const entryId = await generateForTrip(supabase, user.id, trip.id, trip.start_date);
-    if (entryId) {
-      if (!firstEntryId) firstEntryId = entryId;
-      created++;
+    try {
+      const entryId = await generateForTrip(
+        supabase,
+        user.id,
+        trip.id,
+        trip.start_date,
+      );
+      if (entryId) {
+        if (!firstEntryId) firstEntryId = entryId;
+        created++;
+      }
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : "生成失败，请重试";
     }
   }
 
-  if (created === 0) return { error: "生成失败，请重试" };
+  if (created === 0) return { error: lastError ?? "生成失败，请重试" };
   return { entryId: firstEntryId, created };
 }
 
@@ -81,8 +91,13 @@ export async function tagPhotosAction(): Promise<{
     let results: { index: number; tags: string[] }[];
     try {
       results = await generateTags(batch);
-    } catch {
-      continue;
+    } catch (e) {
+      if (tagged === 0) {
+        return {
+          error: e instanceof Error ? e.message : "打标签失败，请重试",
+        };
+      }
+      break;
     }
 
     for (const r of results) {
@@ -156,12 +171,7 @@ async function generateForTrip(
     };
   });
 
-  let result: { title: string; content: string };
-  try {
-    result = await generateJournal(batch);
-  } catch {
-    return null;
-  }
+  const result = await generateJournal(batch);
 
   // 一次旅行对应一篇游记：已有则更新，否则新建
   const { data: existing } = await supabase

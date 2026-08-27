@@ -5,6 +5,8 @@ export interface PhotoItem {
   storage_path: string;
   taken_at: string | null;
   file_name: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 /** 我的游记列表中展示的一次旅行（含照片数与该次旅行的游记） */
