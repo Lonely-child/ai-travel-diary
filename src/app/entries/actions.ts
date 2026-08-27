@@ -95,7 +95,7 @@ export async function setPublishAction(
     return error ? { error: error.message } : { shareToken: existing.share_token };
   }
 
-    const token = existing.share_token ?? crypto.randomUUID();
+    const token = crypto.randomUUID(); // 每次发布都换新 token，旧链接自动作废
   const { error } = await supabase
     .from("entries")
     .update({

@@ -22,7 +22,20 @@ export default async function EntryPage({
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error || !entry) notFound();
+  if (error) {
+    if (error.message.includes("share_token")) {
+      return (
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 text-center">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            数据库还没升级分享功能。请在 Supabase SQL Editor 中执行仓库里的
+            supabase/migrate-stage3.sql，然后刷新本页。
+          </p>
+        </main>
+      );
+    }
+    notFound();
+  }
+  if (!entry) notFound();
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
