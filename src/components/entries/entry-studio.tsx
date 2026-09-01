@@ -150,14 +150,14 @@ export function EntryStudio({
             <summary className={`${btnSecondary} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
               {busy === "polish" ? "润色中…" : "AI 润色"}
             </summary>
-            <div className="absolute z-10 mt-1 w-48 rounded-lg border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+            <div className="absolute z-10 mt-1 w-48 rounded-lg border border-line bg-paper-soft p-1 shadow-card">
               {STYLES.map((s) => (
                 <button
                   key={s}
                   type="button"
                   disabled={busy !== null}
                   onClick={() => polish(s)}
-                  className="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="block w-full rounded-md px-3 py-2 text-left text-sm text-ink hover:bg-paper-deep"
                 >
                   {s}
                 </button>
@@ -201,7 +201,7 @@ export function EntryStudio({
       )}
 
       {shareUrl && (
-        <p className="no-print mb-4 break-all rounded-lg bg-zinc-100 px-4 py-3 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <p className="no-print mb-4 break-all rounded-lg bg-paper-deep px-4 py-3 text-sm text-ink-soft">
           公开链接：{shareUrl}
         </p>
       )}
@@ -211,22 +211,22 @@ export function EntryStudio({
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xl font-semibold outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-900"
+            className="w-full rounded-lg border border-line-strong bg-paper-soft px-4 py-2.5 font-display text-xl font-semibold text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
             rows={18}
-            className="w-full resize-y rounded-lg border border-zinc-300 bg-white px-4 py-3 text-base leading-7 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-900"
+            className="w-full resize-y rounded-lg border border-line-strong bg-paper-soft px-4 py-3 text-base leading-7 text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
         </div>
       ) : (
         <article className="print-article">
-          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{dateLabel}</p>
-          <div className="mt-6 flex flex-col gap-4">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">{title}</h1>
+          <p className="mt-2 text-sm text-ink-soft">{dateLabel}</p>
+          <div className="mt-6 flex flex-col gap-5">
             {paragraphs.map((p, i) => (
-              <p key={i} className="text-base leading-7 text-zinc-800 dark:text-zinc-200">
+              <p key={i} className="text-base leading-8 text-ink">
                 {p}
               </p>
             ))}
@@ -238,6 +238,6 @@ export function EntryStudio({
 }
 
 const btnPrimary =
-  "flex h-9 items-center rounded-lg bg-sky-600 px-3.5 text-sm font-medium text-white hover:bg-sky-500 disabled:opacity-60";
+  "flex h-9 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-accent-ink hover:bg-accent-hover disabled:opacity-60";
 const btnSecondary =
-  "flex h-9 items-center rounded-lg border border-zinc-300 bg-white px-3.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800";
+  "flex h-9 items-center rounded-full border border-line-strong bg-paper-soft px-3.5 text-sm font-medium text-ink hover:bg-paper-deep disabled:opacity-60";

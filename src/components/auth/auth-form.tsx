@@ -129,23 +129,23 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
       <button
         type="submit"
         disabled={loading}
-        className="mt-2 flex h-11 items-center justify-center rounded-lg bg-sky-600 px-4 font-medium text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 flex h-11 items-center justify-center rounded-full bg-accent px-4 font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "请稍候…" : mode === "signup" ? "注册" : "登录"}
       </button>
 
-      <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-center text-sm text-ink-soft">
         {mode === "login" ? (
           <>
             还没有账号？{" "}
-            <Link href="/signup" className="font-medium text-sky-600 hover:underline">
+            <Link href="/signup" className="font-medium text-accent hover:underline">
               去注册
             </Link>
           </>
         ) : (
           <>
             已有账号？{" "}
-            <Link href="/login" className="font-medium text-sky-600 hover:underline">
+            <Link href="/login" className="font-medium text-accent hover:underline">
               去登录
             </Link>
           </>
@@ -156,12 +156,12 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-900";
+  "w-full rounded-lg border border-line-strong bg-paper-soft px-4 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       {children}
     </label>
   );

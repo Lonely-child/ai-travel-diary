@@ -43,8 +43,8 @@ export function GenerateJournalButton({
         : "✨ 生成全部游记";
 
   const className = compact
-    ? "flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
-    : "flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 font-medium text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60";
+    ? "flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+    : "flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <div>

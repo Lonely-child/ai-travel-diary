@@ -31,11 +31,13 @@ export default async function GalleryPage() {
   }));
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-      <header className="mb-4 flex items-center justify-between">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <header className="mb-5 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">我的相册</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">{user.email}</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            我的相册
+          </h1>
+          <p className="mt-1 text-sm text-ink-soft">{user.email}</p>
         </div>
         <SignOutButton />
       </header>

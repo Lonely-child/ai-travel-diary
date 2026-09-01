@@ -1,22 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-}
+/* —— 设计系统：温暖怀旧的「纸质旅行手账」 —— */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* 基底（宣纸米白） */
+  --paper: #f7f1e8;
+  --paper-soft: #fcf8f1;
+  --paper-deep: #efe5d6;
+  /* 文字（暖深棕） */
+  --ink: #3a3128;
+  --ink-soft: #85745f;
+  --ink-faint: #a9987f;
+  /* 描边 */
+  --line: #e7dccb;
+  --line-strong: #d7c6ad;
+  /* 强调色（赤陶土） */
+  --accent: #b85c38;
+  --accent-hover: #a34f30;
+  --accent-ink: #fffaf5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1120;
-    --foreground: #e2e8f0;
+    --paper: #211b15;
+    --paper-soft: #292219;
+    --paper-deep: #332a1f;
+    --ink: #ece1d1;
+    --ink-soft: #b4a48d;
+    --ink-faint: #7e6f5c;
+    --line: #3a3127;
+    --line-strong: #4c4033;
+    --accent: #ce7447;
+    --accent-hover: #dd8a5f;
+    --accent-ink: #2b1d13;
   }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: var(--font-sans-sc);
+  --font-display: var(--font-serif-sc);
+
+  --shadow-card: 0 1px 2px rgba(58, 49, 40, 0.05),
+    0 6px 20px rgba(58, 49, 40, 0.07);
 }
 
 html,
@@ -25,12 +62,51 @@ body {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+  background: linear-gradient(to bottom, var(--paper-soft), var(--paper) 280px);
+  color: var(--ink);
+  font-family: var(--font-sans-sc), -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* —— 动效：200–300ms 淡入，如翻阅相册 —— */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 页面加载 / 路由切换时整页淡入 */
+main {
+  animation: fade-in 220ms ease-out both;
+}
+
+/* 相册网格单元格的级联淡入（配合内联 animation-delay） */
+.rise {
+  animation: fade-up 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .rise {
+    animation: none !important;
+  }
 }
 
 @media print {

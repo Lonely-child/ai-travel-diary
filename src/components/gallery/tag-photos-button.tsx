@@ -30,7 +30,7 @@ export function TagPhotosButton() {
         type="button"
         onClick={handle}
         disabled={loading}
-        className="flex h-11 items-center justify-center gap-2 rounded-lg bg-zinc-700 px-5 font-medium text-white transition-colors hover:bg-zinc-600 disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper-soft px-5 font-medium text-ink transition-colors hover:bg-paper-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "打标签中…" : "🏷 给照片打标签"}
       </button>

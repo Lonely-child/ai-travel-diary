@@ -31,7 +31,7 @@ export function PhotoMap({ photos }: { photos: PhotoItem[] }) {
 
       const pin = L.divIcon({
         className: "",
-        html: `<span style="display:block;width:14px;height:14px;border-radius:999px;background:#0284c7;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`,
+        html: `<span style="display:block;width:14px;height:14px;border-radius:999px;background:#b85c38;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`,
         iconSize: [14, 14],
         iconAnchor: [7, 7],
       });
@@ -59,7 +59,7 @@ export function PhotoMap({ photos }: { photos: PhotoItem[] }) {
   const hasGps = photos.some((p) => p.latitude != null && p.longitude != null);
   if (!hasGps) {
     return (
-      <p className="rounded-xl border border-dashed border-zinc-300 px-4 py-10 text-center text-sm text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+      <p className="rounded-xl border border-dashed border-line px-4 py-10 text-center text-sm text-ink-soft">
         这些照片没有 GPS 信息。用手机原图上传（不要先被社交软件压缩）更容易带上位置。
       </p>
     );
@@ -68,7 +68,7 @@ export function PhotoMap({ photos }: { photos: PhotoItem[] }) {
   return (
     <div
       ref={elRef}
-      className="h-[380px] w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800"
+      className="h-[380px] w-full overflow-hidden rounded-xl border border-line"
     />
   );
 }

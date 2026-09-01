@@ -95,7 +95,7 @@ export function PhotoUploader() {
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={uploading}
-        className="flex h-11 items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 font-medium text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {uploading
           ? progress

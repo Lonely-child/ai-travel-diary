@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { FadeImage } from "@/components/ui/fade-image";
 
 interface SharedRow {
   id: string;
@@ -50,20 +51,23 @@ export default async function SharedEntryPage({
     .filter(Boolean);
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <p className="mb-6 text-center text-sm tracking-wide text-zinc-400">旅记</p>
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12">
+      <p className="mb-6 text-center font-display text-sm tracking-[0.35em] text-accent">
+        旅记
+      </p>
       <article>
-        <h1 className="text-3xl font-semibold tracking-tight">{entry.title}</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">
+          {entry.title}
+        </h1>
         {entry.entry_date && (
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-ink-soft">
             {formatDate(entry.entry_date)}
           </p>
         )}
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {photos.slice(0, 9).map((p) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <FadeImage
                 key={p.url}
                 src={p.url}
                 alt={p.file_name ?? ""}
@@ -72,12 +76,9 @@ export default async function SharedEntryPage({
             ))}
           </div>
         )}
-        <div className="mt-6 flex flex-col gap-4">
+        <div className="mt-6 flex flex-col gap-5">
           {paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className="text-base leading-7 text-zinc-800 dark:text-zinc-200"
-            >
+            <p key={i} className="text-base leading-8 text-ink">
               {p}
             </p>
           ))}

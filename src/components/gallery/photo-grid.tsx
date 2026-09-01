@@ -1,5 +1,6 @@
 import type { PhotoItem } from "@/lib/types";
 import { PhotoActions } from "./photo-actions";
+import { FadeImage } from "@/components/ui/fade-image";
 
 interface PhotoGroup {
   key: string;
@@ -11,10 +12,10 @@ export function PhotoGrid({ photos }: { photos: PhotoItem[] }) {
   if (photos.length === 0) {
     return (
       <div className="mt-16 flex flex-col items-center gap-3 text-center">
-        <p className="text-lg font-medium text-zinc-600 dark:text-zinc-300">
+        <p className="font-display text-2xl font-medium text-ink">
           还没有照片
         </p>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-ink-soft">
           点击上方「上传照片」，从你的旅途中挑几张开始记录吧
         </p>
       </div>
@@ -24,17 +25,18 @@ export function PhotoGrid({ photos }: { photos: PhotoItem[] }) {
   const groups = groupByDate(photos);
 
   return (
-    <div className="mt-8 flex flex-col gap-8">
+    <div className="mt-8 flex flex-col gap-10">
       {groups.map((g) => (
         <section key={g.key}>
-          <h2 className="mb-3 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+          <h2 className="mb-3 font-display text-base text-ink-soft">
             {g.label} · {g.items.length} 张
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-            {g.items.map((p) => (
+            {g.items.map((p, i) => (
               <div
                 key={p.id}
-                className="relative aspect-square overflow-hidden rounded-lg bg-zinc-200 dark:bg-zinc-800"
+                className="rise relative aspect-square overflow-hidden rounded-lg bg-paper-deep"
+                style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
               >
                 <a
                   href={p.url}
@@ -42,11 +44,9 @@ export function PhotoGrid({ photos }: { photos: PhotoItem[] }) {
                   rel="noopener noreferrer"
                   className="block h-full w-full"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <FadeImage
                     src={p.url}
                     alt={p.file_name ?? "照片"}
-                    loading="lazy"
                     className="h-full w-full object-cover"
                   />
                 </a>

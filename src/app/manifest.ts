@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "根据照片自动生成游记的 AI 旅行日记应用",
     start_url: "/",
     display: "standalone",
-    background_color: "#0b1120",
-    theme_color: "#0b1120",
+    background_color: "#f7f1e8",
+    theme_color: "#f7f1e8",
     icons: [
       { src: "/icon/192", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon/512", sizes: "512x512", type: "image/png", purpose: "any" },

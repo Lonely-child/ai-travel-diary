@@ -10,10 +10,10 @@ export default async function LoginPage({
   return (
     <main className="flex flex-1 items-center justify-center p-6">
       <div className="w-full max-w-sm">
-        <h1 className="mb-1 text-center text-3xl font-semibold tracking-tight">
+        <h1 className="mb-1 text-center font-display text-5xl font-semibold tracking-tight">
           旅记
         </h1>
-        <p className="mb-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mb-8 text-center text-sm text-ink-soft">
           根据照片，自动生成游记
         </p>
 

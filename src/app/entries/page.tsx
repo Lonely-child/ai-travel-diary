@@ -42,11 +42,13 @@ export default async function EntriesPage() {
   }));
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
-      <header className="mb-4 flex items-center justify-between">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <header className="mb-5 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">我的游记</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">{user.email}</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            我的游记
+          </h1>
+          <p className="mt-1 text-sm text-ink-soft">{user.email}</p>
         </div>
         <SignOutButton />
       </header>
@@ -55,12 +57,12 @@ export default async function EntriesPage() {
 
       {trips.length === 0 ? (
         <div className="mt-16 flex flex-col items-center gap-3 text-center">
-          <p className="text-lg font-medium text-zinc-600 dark:text-zinc-300">
+          <p className="font-display text-2xl font-medium text-ink">
             还没有旅行
           </p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-ink-soft">
             先去
-            <Link className="text-sky-500 hover:underline" href="/gallery">
+            <Link className="text-accent hover:underline" href="/gallery">
               相册
             </Link>
             上传照片，系统会按日期自动为你分组成旅行。
@@ -79,18 +81,20 @@ export default async function EntriesPage() {
 
 function TripCard({ trip }: { trip: TripItem }) {
   return (
-    <li className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+    <li className="rounded-xl border border-line bg-paper-soft p-5 shadow-card">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-semibold">{trip.title ?? "未命名旅行"}</h2>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <h2 className="font-display text-xl font-semibold">
+            {trip.title ?? "未命名旅行"}
+          </h2>
+          <p className="mt-1 text-sm text-ink-soft">
             {formatRange(trip.start_date, trip.end_date)} · {trip.photo_count} 张照片
           </p>
         </div>
         {trip.entry ? (
           <Link
             href={`/entries/${trip.entry.id}`}
-            className="flex h-9 shrink-0 items-center rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="flex h-9 shrink-0 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover"
           >
             阅读游记
           </Link>
@@ -99,7 +103,7 @@ function TripCard({ trip }: { trip: TripItem }) {
         )}
       </div>
       {trip.entry?.title && (
-        <p className="mt-3 truncate text-sm text-zinc-600 dark:text-zinc-300">
+        <p className="mt-3 truncate text-sm text-ink-soft">
           {trip.entry.title}
         </p>
       )}

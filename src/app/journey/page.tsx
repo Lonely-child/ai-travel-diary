@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { NavLinks } from "@/components/nav";
 import { PhotoMap } from "@/components/journey/photo-map";
+import { FadeImage } from "@/components/ui/fade-image";
 import type { PhotoItem } from "@/lib/types";
 
 export default async function JourneyPage() {
@@ -35,11 +36,13 @@ export default async function JourneyPage() {
   const withGps = photos.filter((p) => p.latitude != null && p.longitude != null).length;
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-      <header className="mb-4 flex items-center justify-between">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <header className="mb-5 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">足迹</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            足迹
+          </h1>
+          <p className="mt-1 text-sm text-ink-soft">
             {photos.length} 张照片
             {withGps > 0 ? ` · ${withGps} 张带位置` : ""}
           </p>
@@ -50,18 +53,18 @@ export default async function JourneyPage() {
       <NavLinks active="journey" />
 
       {photos.length === 0 ? (
-        <p className="mt-16 text-center text-sm text-zinc-500">
+        <p className="mt-16 text-center text-sm text-ink-soft">
           还没有照片。先去相册上传，拍摄时间会排成时间线，带 GPS 的会显示在地图上。
         </p>
       ) : (
         <div className="mt-4 flex flex-col gap-8 lg:flex-row">
           <section className="lg:w-[46%]">
-            <h2 className="mb-3 text-sm font-medium text-zinc-500">时间线</h2>
-            <ol className="relative ml-2 border-l border-zinc-200 pl-5 dark:border-zinc-800">
+            <h2 className="mb-3 text-sm font-medium text-ink-soft">时间线</h2>
+            <ol className="relative ml-2 border-l border-line pl-5">
               {groups.map((g) => (
                 <li key={g.key} className="mb-8">
-                  <span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-sky-500" />
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
+                  <span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-accent" />
+                  <p className="text-sm font-medium text-ink">
                     {g.label} · {g.items.length} 张
                   </p>
                   <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
@@ -71,10 +74,9 @@ export default async function JourneyPage() {
                         href={p.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800"
+                        className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-paper-deep"
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <FadeImage
                           src={p.url}
                           alt={p.file_name ?? ""}
                           className="h-full w-full object-cover"
@@ -87,7 +89,7 @@ export default async function JourneyPage() {
             </ol>
           </section>
           <section className="min-w-0 flex-1">
-            <h2 className="mb-3 text-sm font-medium text-zinc-500">地图</h2>
+            <h2 className="mb-3 text-sm font-medium text-ink-soft">地图</h2>
             <PhotoMap photos={photos} />
           </section>
         </div>

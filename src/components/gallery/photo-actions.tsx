@@ -70,13 +70,13 @@ export function PhotoActions({ photoId, storagePath, takenAt }: PhotoActionsProp
           type="date"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          className="h-7 min-w-0 flex-1 rounded bg-white/90 px-2 text-xs text-zinc-800 outline-none dark:bg-zinc-900/90 dark:text-zinc-100"
+          className="h-7 min-w-0 flex-1 rounded bg-white/90 px-2 text-xs text-ink outline-none dark:bg-paper/90 dark:text-ink"
         />
         <button
           type="button"
           onClick={saveDate}
           disabled={busy}
-          className="h-7 rounded bg-sky-500 px-2 text-xs font-medium text-white hover:bg-sky-400 disabled:opacity-60"
+          className="h-7 rounded bg-accent px-2 text-xs font-medium text-accent-ink hover:bg-accent-hover disabled:opacity-60"
         >
           保存
         </button>

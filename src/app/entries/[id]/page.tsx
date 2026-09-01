@@ -26,7 +26,7 @@ export default async function EntryPage({
     if (error.message.includes("share_token")) {
       return (
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 text-center">
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-ink-soft">
             数据库还没升级分享功能。请在 Supabase SQL Editor 中执行仓库里的
             supabase/migrate-stage3.sql，然后刷新本页。
           </p>
@@ -41,7 +41,7 @@ export default async function EntryPage({
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
       <Link
         href="/entries"
-        className="no-print mb-4 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+        className="no-print mb-4 inline-block text-sm text-ink-soft transition-colors hover:text-ink"
       >
         ← 我的游记
       </Link>
