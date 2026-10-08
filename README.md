@@ -103,10 +103,6 @@ npm run dev
 - 会话通过 cookie 持久化，`src/proxy.ts` 每次请求自动刷新会话；
 - RLS 策略保证不同账号的数据互相隔离。
 
-## 部署上线
-
-把项目从本地 `npm run dev` 部署成公网可访问的线上产品（GitHub + Vercel + 复用现有 Supabase），见 [`DEPLOY.md`](DEPLOY.md)。
-
 ## 已知限制
 
 - **EXIF 方向**：已按 `from-image` 处理，个别老旧相机可能仍存在旋转问题。
